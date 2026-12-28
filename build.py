@@ -128,6 +128,27 @@ def topo_simples(raiz):
             f'</header>')
 
 
+def parceiros(raiz):
+    if not mostrar_clientes: return ""
+    itens = [
+        ("p-ml", "mercadolivre", "Mercado Livre", 400, 344),
+        ("p-ifood", "ifood", "iFood", 400, 237),
+        ("p-keeta", "keeta", "Keeta", 400, 400),
+        ("p-magalu", "magalu", "Magazine Luiza", 400, 153),
+    ]
+    lis = "\n".join(
+        f'      <li class="{cls}"><img src="{raiz}img/parceiros/{arq}.png" alt="{alt}" '
+        f'width="{w}" height="{h}" loading="lazy" decoding="async"></li>'
+        for cls, arq, alt, w, h in itens)
+    return f"""  <div class="parceiros">
+    <p class="rotulo rotulo-parceiros"><span class="ponto" aria-hidden="true"></span>Confiaram no nosso trabalho</p>
+    <ul class="logotipos">
+{lis}
+    </ul>
+  </div>
+"""
+
+
 def rodape(raiz, ancora):
     contatos = [f'<li><a href="{ancora}fale-com-o-comercial">Formulário de contato</a></li>']
     if email: contatos.append(f'<li><a href="mailto:{email}">{email}</a></li>')
@@ -138,7 +159,7 @@ def rodape(raiz, ancora):
     if cnpj: empresa.append(f"<li>CNPJ {cnpj}</li>")
     if endereco: empresa.append(f"<li>{html.escape(endereco)}</li>")
     return f"""<footer>
-  <div class="grade">
+{parceiros(raiz)}  <div class="grade">
     <div class="marca">
       <img src="{raiz}img/horizontal-offwhite.svg" alt="CR Logistics" width="218" height="56" loading="lazy">
       <p>A ponte entre quem roda e quem precisa que chegue.</p>

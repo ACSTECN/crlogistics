@@ -228,6 +228,19 @@ footer .grade{position:relative;z-index:1;display:grid;grid-template-columns:rep
 footer .marca{grid-column:1 / span 5}
 footer .marca img{height:3.5rem;width:auto;margin-left:-.4rem}
 footer .marca p{margin-top:var(--s3);color:var(--luz-apoio);max-width:22rem}
+/* parceiros que confiaram no nosso trabalho */
+footer .parceiros{position:relative;z-index:1;margin-bottom:var(--s6);padding-bottom:var(--s5);border-bottom:1px solid var(--fio-escuro)}
+footer .rotulo-parceiros{display:flex;align-items:center;gap:.65rem}
+footer .rotulo-parceiros .ponto{flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--laranja);box-shadow:0 0 0 4px rgba(232,87,30,.16)}
+footer .logotipos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+footer .logotipos li{display:flex;align-items:center;justify-content:center;min-height:6.5rem;padding:var(--s3) var(--s4);background:linear-gradient(180deg,var(--branco),#F7F6F3);border-radius:14px;box-shadow:inset 0 0 0 1px rgba(43,43,41,.07);transition:transform .3s var(--curva),box-shadow .3s var(--curva)}
+footer .logotipos img{width:auto;height:auto;max-width:100%;max-height:2.7rem;transition:transform .35s var(--curva)}
+footer .p-magalu img{max-height:2.5rem}
+footer .p-ifood img{max-height:2.7rem}
+footer .p-ml img{max-height:3.5rem}
+footer .p-keeta img{max-height:3.2rem}
+footer .logotipos li:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(0,0,0,.62),inset 0 0 0 1px rgba(232,87,30,.5)}
+footer .logotipos li:hover img{transform:scale(1.04)}
 footer .col{grid-column:span 3;font-size:1rem}
 footer .col.primeira{grid-column:7 / span 3}
 footer h2{font-family:var(--texto);font-weight:600;font-size:1rem;letter-spacing:0;margin-bottom:var(--s2)}
@@ -306,6 +319,8 @@ footer .base a:hover{text-decoration:underline;color:var(--offwhite)}
   .meta .numero{grid-row:2;font-size:clamp(7rem,38vw,14rem);margin-left:-.06em}
   footer{padding-left:calc(var(--m) + var(--calha))}
   footer .marca,footer .col,footer .col.primeira{grid-column:1 / -1}
+  footer .logotipos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .logotipos li{min-height:5rem;padding:var(--s2) var(--s3)}
   footer .marca-dagua{width:120vw;bottom:-25vw}
 }
 @media (max-width:560px){
