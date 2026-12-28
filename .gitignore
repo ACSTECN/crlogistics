@@ -1,0 +1,14 @@
+# Saída do build (a Vercel gera a cada deploy)
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Artefatos originais recebidos (não versionar)
+*.zip
+_extract_src/
+_extract_site/
+
+# Log local do servidor de teste
+ferramentas/envios.log

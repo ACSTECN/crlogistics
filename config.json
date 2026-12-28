@@ -1,0 +1,12 @@
+{
+  "_leia": "Preencha e rode: python build.py. Campos vazios somem do site (menos site_url e um canal direto, que são obrigatórios para publicar).",
+  "site_url": "",
+  "email_comercial": "",
+  "whatsapp": "",
+  "linkedin": "",
+  "instagram": "",
+  "razao_social": "CR Logistics Entregas Rápidas Ltda",
+  "cnpj": "",
+  "endereco": "",
+  "mostrar_clientes": true
+}
