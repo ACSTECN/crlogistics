@@ -39,6 +39,10 @@
 .botao-ghost:hover { border-color: var(--offwhite); background: rgba(243, 241, 236, .06); }
 
 /* resumo */
+.cabecalho-dash { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s3); }
+.cabecalho-dash h1 { font-size: 1.7rem; }
+.atualizado { color: var(--luz-apoio); font-size: .82rem; }
+
 .resumo { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin-bottom: var(--s3); }
 .cartao-num {
   background: var(--grafite); border: 1px solid var(--fio-escuro); border-radius: 6px;
@@ -46,6 +50,51 @@
 }
 .cartao-num span { font-family: var(--titulo); font-weight: 300; font-size: 2.1rem; line-height: 1; }
 .cartao-num small { color: var(--luz-apoio); font-size: .8rem; }
+.cartao-num.destaque { border-color: rgba(232, 87, 30, .5); background: linear-gradient(180deg, rgba(232, 87, 30, .12), rgba(232, 87, 30, 0)); }
+.cartao-num.destaque span { color: var(--laranja); }
+
+/* gráficos */
+.graficos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-bottom: var(--s3); }
+.bloco { background: var(--grafite); border: 1px solid var(--fio-escuro); border-radius: 6px; padding: 1rem 1.1rem; }
+.bloco.grafico-largo { grid-column: 1 / -1; }
+.bloco h2 { font: 600 .95rem/1.2 var(--texto); color: var(--offwhite); margin: 0 0 .9rem; }
+.bloco-topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.bloco-topo h2 { margin: 0; }
+
+/* seletor de período */
+.janela { display: flex; gap: .25rem; }
+.janela button {
+  font: 600 .78rem/1 var(--texto); color: var(--luz-apoio);
+  background: transparent; border: 1px solid var(--fio-escuro); border-radius: 3px;
+  padding: .4rem .65rem; cursor: pointer; transition: color .2s, background-color .2s, border-color .2s;
+}
+.janela button:hover { color: var(--offwhite); border-color: var(--fio-campo); }
+.janela button.ativo { color: var(--asfalto); background: var(--laranja); border-color: var(--laranja); }
+
+/* barras verticais (por dia) */
+.barras-dia { display: flex; align-items: flex-end; gap: .4rem; height: 11rem; }
+.barras-dia.denso { gap: .2rem; }
+.col-dia { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .3rem; }
+.col-barra {
+  width: 100%; max-width: 2.4rem; min-height: 3px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, var(--laranja), #a83a10);
+  transition: height .35s var(--curva), filter .2s;
+}
+.col-dia:hover .col-barra { filter: brightness(1.15); }
+.col-num { font-size: .72rem; color: var(--luz-apoio); line-height: 1; }
+.col-rotulo { font-size: .66rem; color: var(--luz-apoio); white-space: nowrap; line-height: 1; }
+.barras-dia.denso .col-num, .barras-dia.denso .col-rotulo { display: none; }
+
+/* barras horizontais (tipo / cidades) */
+.barras-h { display: flex; flex-direction: column; gap: .6rem; }
+.linha-barra { display: grid; grid-template-columns: 8.5rem 1fr 2.2rem; align-items: center; gap: .6rem; }
+.lb-rotulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; }
+.lb-trilha { background: rgba(243, 241, 236, .08); border-radius: 999px; height: .7rem; overflow: hidden; }
+.lb-preenche { display: block; height: 100%; border-radius: 999px; background: var(--laranja); transition: width .35s var(--curva); }
+.lb-preenche.comercial { background: #8fd0ff; }
+.lb-preenche.entregador { background: #ffb27a; }
+.lb-num { text-align: right; font-size: .8rem; color: var(--luz-apoio); }
+.vazio { color: var(--luz-apoio); font-size: .85rem; padding: .4rem 0; }
 
 /* filtros */
 .filtros { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: flex-end; margin-bottom: var(--s2); }
@@ -75,6 +124,9 @@ td.msg { max-width: 22rem; white-space: pre-wrap; }
 
 @media (max-width: 640px) {
   .resumo { grid-template-columns: repeat(2, 1fr); }
+  .graficos { grid-template-columns: 1fr; }
+  .barras-dia { height: 8rem; }
+  .linha-barra { grid-template-columns: 6.5rem 1fr 2rem; }
   .filtros-botoes { margin-left: 0; width: 100%; }
   .filtros-botoes .botao, .filtros-botoes .botao-ghost { flex: 1; }
 }

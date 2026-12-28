@@ -7,6 +7,7 @@
   const CHAVE = 'crl-painel';
   let token = null;
   let linhas = [];
+  let janelaDias = 14;
 
   const telaLogin = $('#tela-login');
   const telaPainel = $('#tela-painel');
@@ -79,6 +80,7 @@
     if (r.status === 401) { sair(); return; }   // sessão expirada
     if (!r.ok) { estado('Não foi possível carregar os envios.'); return; }
     linhas = await r.json();
+    $('#atualizado').textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
     render();
   }
 
@@ -123,6 +125,78 @@
   const fmtData = iso => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
   const detalhes = l => [l.volume, l.regiao, l.cidade, l.veiculo, l.experiencia].filter(Boolean).join(' · ');
 
+  /* ---------------- gráficos ---------------- */
+  const fmtEixo = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit' });
+
+  function graficoDia(dados) {
+    const el = $('#grafico-dia');
+    el.className = 'barras-dia' + (janelaDias > 14 ? ' denso' : '');
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const buckets = [];
+    for (let i = janelaDias - 1; i >= 0; i--) {
+      const d = new Date(hoje); d.setDate(d.getDate() - i);
+      buckets.push({ t: d.getTime(), d, n: 0 });
+    }
+    const idx = new Map(buckets.map((b, i) => [b.t, i]));
+    dados.forEach(l => {
+      const dt = new Date(l.criado_em);
+      if (isNaN(dt)) return;
+      dt.setHours(0, 0, 0, 0);
+      const i = idx.get(dt.getTime());
+      if (i !== undefined) buckets[i].n++;
+    });
+    const max = Math.max(1, ...buckets.map(b => b.n));
+    el.innerHTML = buckets.map(b => {
+      const altura = b.n ? Math.max(4, Math.round(b.n / max * 100)) : 0;
+      const rotulo = fmtEixo.format(b.d);
+      return `<div class="col-dia" title="${rotulo}: ${b.n} envio${b.n === 1 ? '' : 's'}">`
+        + `<span class="col-num">${b.n || ''}</span>`
+        + `<div class="col-barra" style="height:${altura}%"></div>`
+        + `<span class="col-rotulo">${rotulo}</span></div>`;
+    }).join('');
+  }
+
+  function barras(el, itens) {
+    if (!itens.length) { el.innerHTML = '<p class="vazio">Sem dados ainda.</p>'; return; }
+    const max = Math.max(1, ...itens.map(i => i.n));
+    el.innerHTML = itens.map(i => {
+      const w = Math.max(4, Math.round(i.n / max * 100));
+      return '<div class="linha-barra">'
+        + `<span class="lb-rotulo" title="${esc(i.rotulo)}">${esc(i.rotulo)}</span>`
+        + `<span class="lb-trilha"><span class="lb-preenche ${i.cls || ''}" style="width:${w}%"></span></span>`
+        + `<span class="lb-num">${i.n}</span></div>`;
+    }).join('');
+  }
+
+  // agrupa por um campo, em ordem decrescente (maiores primeiro)
+  function contar(lista, campo) {
+    const m = new Map();
+    lista.forEach(l => {
+      const v = (l[campo] || '').trim();
+      if (v) m.set(v, (m.get(v) || 0) + 1);
+    });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).map(([rotulo, n]) => ({ rotulo, n }));
+  }
+
+  function graficoTipo(dados) {
+    barras($('#grafico-tipo'), [
+      { rotulo: 'Empresas', n: dados.filter(l => l.origem === 'comercial').length, cls: 'comercial' },
+      { rotulo: 'Entregadores', n: dados.filter(l => l.origem === 'entregador').length, cls: 'entregador' },
+    ]);
+  }
+
+  function graficoCidade(dados) {
+    barras($('#grafico-cidade'), contar(dados, 'cidade').slice(0, 6));
+  }
+
+  $('#janela').addEventListener('click', e => {
+    const b = e.target.closest('button[data-dias]');
+    if (!b) return;
+    janelaDias = parseInt(b.dataset.dias, 10) || 14;
+    [...$('#janela').children].forEach(x => x.classList.toggle('ativo', x === b));
+    graficoDia(filtrar());
+  });
+
   function render() {
     const dados = filtrar();
     const corpo = $('#corpo');
@@ -147,6 +221,9 @@
     $('#n-empresa').textContent = dados.filter(l => l.origem === 'comercial').length;
     $('#n-entregador').textContent = dados.filter(l => l.origem === 'entregador').length;
     $('#n-7dias').textContent = dados.filter(l => new Date(l.criado_em).getTime() >= sete).length;
+    graficoDia(dados);
+    graficoTipo(dados);
+    graficoCidade(dados);
   }
 
   /* ---------------- exportar CSV (abre no Excel: sep=; + BOM) ---------------- */

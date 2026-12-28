@@ -42,13 +42,40 @@
 
   <!-- painel -->
   <section id="tela-painel" hidden aria-labelledby="t-painel">
-    <h1 id="t-painel" class="so-leitor">Envios recebidos</h1>
+    <div class="cabecalho-dash">
+      <h1 id="t-painel">Dashboard de envios</h1>
+      <span class="atualizado" id="atualizado"></span>
+    </div>
 
     <div class="resumo">
-      <div class="cartao-num"><span id="n-total">0</span><small>Total</small></div>
+      <div class="cartao-num destaque"><span id="n-total">0</span><small>Total de envios</small></div>
       <div class="cartao-num"><span id="n-empresa">0</span><small>Empresas</small></div>
       <div class="cartao-num"><span id="n-entregador">0</span><small>Entregadores</small></div>
       <div class="cartao-num"><span id="n-7dias">0</span><small>Últimos 7 dias</small></div>
+    </div>
+
+    <div class="graficos">
+      <div class="bloco grafico-largo">
+        <div class="bloco-topo">
+          <h2>Envios por dia</h2>
+          <div class="janela" id="janela" role="group" aria-label="Período do gráfico">
+            <button type="button" data-dias="7">7 d</button>
+            <button type="button" data-dias="14" class="ativo">14 d</button>
+            <button type="button" data-dias="30">30 d</button>
+          </div>
+        </div>
+        <div class="barras-dia" id="grafico-dia"></div>
+      </div>
+
+      <div class="bloco">
+        <h2>Por tipo</h2>
+        <div class="barras-h" id="grafico-tipo"></div>
+      </div>
+
+      <div class="bloco">
+        <h2>Principais cidades</h2>
+        <div class="barras-h" id="grafico-cidade"></div>
+      </div>
     </div>
 
     <div class="filtros">
