@@ -136,15 +136,21 @@ def parceiros(raiz):
         ("p-keeta", "keeta", "Keeta", 400, 400),
         ("p-magalu", "magalu", "Magazine Luiza", 400, 153),
     ]
-    lis = "\n".join(
-        f'      <li class="{cls}"><img src="{raiz}img/parceiros/{arq}.png" alt="{alt}" '
-        f'width="{w}" height="{h}" loading="lazy" decoding="async"></li>'
-        for cls, arq, alt, w, h in itens)
+    def trena(oculto):
+        esconde = ' aria-hidden="true"' if oculto else ""
+        return "\n".join(
+            f'        <li class="{cls}"{esconde}><img src="{raiz}img/parceiros/{arq}.png" alt="{alt}" '
+            f'width="{w}" height="{h}" loading="lazy" decoding="async"></li>'
+            for cls, arq, alt, w, h in itens)
     return f"""  <div class="parceiros">
     <p class="rotulo rotulo-parceiros"><span class="ponto" aria-hidden="true"></span>Confiaram no nosso trabalho</p>
-    <ul class="logotipos">
-{lis}
-    </ul>
+    <div class="logotipos-janela">
+      <ul class="logotipos">
+{trena(False)}
+{trena(True)}
+{trena(True)}
+      </ul>
+    </div>
   </div>
 """
 
