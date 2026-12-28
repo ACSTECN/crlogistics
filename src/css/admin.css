@@ -1,0 +1,80 @@
+/* CR Logistics · Painel de envios — layout próprio (reaproveita os tokens de site.css) */
+
+.painel { padding-bottom: var(--s6); }
+
+.topo-painel {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
+  padding: 1rem var(--m);
+  border-bottom: 1px solid var(--fio-escuro);
+  background: rgba(43, 43, 41, .92);
+  position: sticky; top: 0; z-index: 10;
+  backdrop-filter: blur(6px);
+}
+.topo-painel img { height: 2.2rem; width: auto; }
+.acoes-topo { display: flex; align-items: center; gap: 1rem; }
+.quem { font-size: .9rem; color: var(--luz-apoio); }
+
+.conteudo-painel { max-width: 78rem; margin: 0 auto; padding: var(--s4) var(--m); }
+
+/* login */
+.cartao {
+  max-width: 26rem; margin: 7vh auto 0;
+  background: var(--grafite); border: 1px solid var(--fio-escuro); border-radius: 6px;
+  padding: var(--s4);
+}
+.cartao h1 { font-size: 1.7rem; margin-bottom: .5rem; }
+.cartao .sub { color: var(--luz-apoio); font-size: .95rem; margin-bottom: var(--s3); }
+.cartao .campo { margin-bottom: var(--s2); }
+.cartao .botao { width: 100%; margin-top: var(--s2); }
+.erro { color: #f05050; }
+.erro::before { background: #f05050; }
+
+/* botões secundários */
+.botao-ghost {
+  font: 600 .9rem/1 var(--texto); color: var(--offwhite);
+  background: transparent; border: 1px solid var(--fio-campo); border-radius: 3px;
+  padding: .7rem 1rem; min-height: 2.75rem; cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+.botao-ghost:hover { border-color: var(--offwhite); background: rgba(243, 241, 236, .06); }
+
+/* resumo */
+.resumo { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin-bottom: var(--s3); }
+.cartao-num {
+  background: var(--grafite); border: 1px solid var(--fio-escuro); border-radius: 6px;
+  padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .3rem;
+}
+.cartao-num span { font-family: var(--titulo); font-weight: 300; font-size: 2.1rem; line-height: 1; }
+.cartao-num small { color: var(--luz-apoio); font-size: .8rem; }
+
+/* filtros */
+.filtros { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: flex-end; margin-bottom: var(--s2); }
+.filtros .campo { margin: 0; min-width: 8.5rem; }
+.filtros .campo.cresce { flex: 1 1 14rem; }
+.filtros-botoes { display: flex; gap: .6rem; margin-left: auto; }
+
+.estado { color: var(--luz-apoio); padding: var(--s2) 0; }
+.estado[hidden] { display: none; }
+
+/* tabela */
+.tabela-wrap { overflow-x: auto; border: 1px solid var(--fio-escuro); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .7rem .85rem; border-bottom: 1px solid var(--fio-escuro); vertical-align: top; }
+th { position: sticky; top: 0; z-index: 1; background: var(--grafite); font-weight: 600; white-space: nowrap; }
+tbody tr:hover { background: rgba(243, 241, 236, .04); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num { color: var(--luz-apoio); }
+td.msg { max-width: 22rem; white-space: pre-wrap; }
+
+.etiqueta {
+  display: inline-block; padding: .15rem .55rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 600; border: 1px solid; white-space: nowrap;
+}
+.etiqueta.comercial { color: #8fd0ff; border-color: rgba(143, 208, 255, .35); background: rgba(143, 208, 255, .08); }
+.etiqueta.entregador { color: #ffb27a; border-color: rgba(255, 178, 122, .35); background: rgba(255, 178, 122, .08); }
+
+@media (max-width: 640px) {
+  .resumo { grid-template-columns: repeat(2, 1fr); }
+  .filtros-botoes { margin-left: 0; width: 100%; }
+  .filtros-botoes .botao, .filtros-botoes .botao-ghost { flex: 1; }
+}

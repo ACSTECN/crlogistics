@@ -8,5 +8,7 @@
   "razao_social": "CR Logistics Entregas Rápidas Ltda",
   "cnpj": "",
   "endereco": "",
-  "mostrar_clientes": true
+  "mostrar_clientes": true,
+  "supabase_url": "https://dnkposvhajloqqtjtjny.supabase.co",
+  "supabase_key": "sb_publishable_PJY1URP3wwkmH2AfdQIQuw_fpNcj8pp"
 }

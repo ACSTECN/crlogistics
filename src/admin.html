@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel de envios · CR Logistics</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css?v={{V}}">
+<link rel="stylesheet" href="css/admin.css?v={{V}}">
+</head>
+<body class="painel">
+
+<header class="topo-painel">
+  <img src="img/horizontal-offwhite.svg" alt="CR Logistics" width="150" height="38">
+  <div class="acoes-topo">
+    <span class="quem" id="quem" hidden></span>
+    <button class="botao-ghost" type="button" id="sair" hidden>Sair</button>
+  </div>
+</header>
+
+<main class="conteudo-painel">
+
+  <!-- login -->
+  <section class="cartao" id="tela-login" aria-labelledby="t-login">
+    <h1 id="t-login">Painel de envios</h1>
+    <p class="sub">Entre com o e-mail e a senha cadastrados no Supabase para ver os contatos recebidos pelo site.</p>
+    <form id="form-login" novalidate>
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required>
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      </div>
+      <p class="erro" id="erro-login" role="alert" hidden></p>
+      <button class="botao" type="submit" id="btn-entrar">Entrar</button>
+    </form>
+  </section>
+
+  <!-- painel -->
+  <section id="tela-painel" hidden aria-labelledby="t-painel">
+    <h1 id="t-painel" class="so-leitor">Envios recebidos</h1>
+
+    <div class="resumo">
+      <div class="cartao-num"><span id="n-total">0</span><small>Total</small></div>
+      <div class="cartao-num"><span id="n-empresa">0</span><small>Empresas</small></div>
+      <div class="cartao-num"><span id="n-entregador">0</span><small>Entregadores</small></div>
+      <div class="cartao-num"><span id="n-7dias">0</span><small>Últimos 7 dias</small></div>
+    </div>
+
+    <div class="filtros">
+      <div class="campo">
+        <label for="f-tipo">Tipo</label>
+        <select id="f-tipo">
+          <option value="">Todos</option>
+          <option value="comercial">Empresas</option>
+          <option value="entregador">Entregadores</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-de">De</label>
+        <input id="f-de" type="date">
+      </div>
+      <div class="campo">
+        <label for="f-ate">Até</label>
+        <input id="f-ate" type="date">
+      </div>
+      <div class="campo cresce">
+        <label for="f-busca">Buscar</label>
+        <input id="f-busca" type="search" placeholder="nome, empresa, e-mail, telefone…">
+      </div>
+      <div class="filtros-botoes">
+        <button class="botao-ghost" type="button" id="limpar">Limpar</button>
+        <button class="botao-ghost" type="button" id="atualizar">Atualizar</button>
+        <button class="botao" type="button" id="exportar">Exportar CSV</button>
+      </div>
+    </div>
+
+    <p class="estado" id="estado">Carregando…</p>
+
+    <div class="tabela-wrap">
+      <table id="tabela">
+        <thead>
+          <tr>
+            <th>#</th><th>Data</th><th>Tipo</th><th>Nome</th><th>Empresa</th>
+            <th>E-mail</th><th>WhatsApp</th><th>Detalhes</th><th>Mensagem</th>
+          </tr>
+        </thead>
+        <tbody id="corpo"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/dados.js?v={{V}}" defer></script>
+<script src="js/admin.js?v={{V}}" defer></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 SRC, DIST = RAIZ / "src", RAIZ / "dist"
 RASCUNHO = "--rascunho" in sys.argv
-PAGINAS = ["index.html", "obrigado.html", "404.html", "privacidade.html"]
+PAGINAS = ["index.html", "obrigado.html", "404.html", "privacidade.html", "admin.html"]
 TEXTO = ["robots.txt", "sitemap.xml"]
 IGNORAR = {"index.v1.html", "fotos.json"}
 
@@ -34,6 +34,8 @@ cnpj = limpar(cfg.get("cnpj"))
 endereco = limpar(cfg.get("endereco"))
 razao = limpar(cfg.get("razao_social")) or "CR Logistics Entregas Rápidas Ltda"
 mostrar_clientes = bool(cfg.get("mostrar_clientes"))
+supabase_url = limpar(cfg.get("supabase_url"))
+supabase_key = limpar(cfg.get("supabase_key"))
 
 # ---------------- validação ----------------
 if not site_url: erros.append("site_url (domínio final, ex.: https://crlogistics.com.br)")
@@ -227,6 +229,7 @@ meta_pag = {
     "obrigado.html": ("Recebemos o seu contato · CR Logistics", "", "/obrigado"),
     "404.html": ("Página não encontrada · CR Logistics", "", "/404"),
     "privacidade.html": ("Política de privacidade · CR Logistics", "Como a CR Logistics trata os dados enviados pelo site.", "/privacidade"),
+    "admin.html": ("Painel de envios · CR Logistics", "", "/admin"),
 }
 
 for nome in PAGINAS:
@@ -247,6 +250,8 @@ for nome in PAGINAS:
     t = re.sub(r"\{\{FOTO ([^}]+)\}\}", foto, t)
     t = condicionais(t)
     t = t.replace("{{V}}", versao)
+    t = t.replace("{{SUPABASE_URL}}", supabase_url)
+    t = t.replace("{{SUPABASE_KEY}}", supabase_key)
     if nome == "404.html":  # a 404 pode ser servida em qualquer caminho: tudo absoluto
         t = re.sub(r'(src|href|srcset|imagesrcset)="(?!/|https?:|mailto:|#)([^"]+)"', lambda m: f'{m.group(1)}="/{m.group(2)}"', t)
         t = re.sub(r'(, )(img/fotos/)', r'\1/\2', t)
@@ -257,6 +262,13 @@ for nome in TEXTO:
     if RASCUNHO and nome == "robots.txt":
         t = "User-agent: *\nDisallow: /\n"
     (DIST / nome).write_text(t, encoding="utf-8")
+
+# config pública do Supabase (js/dados.js): o build preenche os marcadores
+dados_js = DIST / "js/dados.js"
+if dados_js.exists():
+    t = dados_js.read_text(encoding="utf-8")
+    t = t.replace("{{SUPABASE_URL}}", supabase_url).replace("{{SUPABASE_KEY}}", supabase_key).replace("{{V}}", versao)
+    dados_js.write_text(t, encoding="utf-8")
 
 
 

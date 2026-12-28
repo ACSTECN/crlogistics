@@ -262,7 +262,44 @@
     return false;
   }
 
-  const codificar = dados => new URLSearchParams([...dados.entries()].map(([k, v]) => [k, String(v)])).toString();
+  // grava o envio no Supabase (a chave publishable é pública; o RLS deixa só inserir)
+  async function enviar(form) {
+    const dados = new FormData(form);
+    if (String(dados.get('bot-field') || '').trim()) return;   // isca anti-spam: finge sucesso e não grava
+    const cfg = window.CRL || {};
+    const v = n => { const x = dados.get(n); return x ? String(x).trim() : null; };
+    const corpo = {
+      origem: dados.get('form-name') === 'entregadores' ? 'entregador' : 'comercial',
+      nome: v('nome'),
+      empresa: v('empresa'),
+      email: v('email'),
+      whatsapp: v('whatsapp'),
+      volume: v('volume'),
+      regiao: v('regiao'),
+      cidade: v('cidade'),
+      veiculo: v('veiculo'),
+      experiencia: v('experiencia'),
+      mensagem: v('mensagem'),
+    };
+    const ctrl = new AbortController();
+    const prazo = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const r = await fetch(`${cfg.supabaseUrl}/rest/v1/envios`, {
+        method: 'POST',
+        headers: {
+          apikey: cfg.supabaseKey,
+          Authorization: `Bearer ${cfg.supabaseKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
+        },
+        body: JSON.stringify(corpo),
+        signal: ctrl.signal,
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+    } finally {
+      clearTimeout(prazo);
+    }
+  }
 
   formularios.forEach(form => {
     const campos = $$('input:not([type=hidden]):not([name="bot-field"]), select, textarea', form);
@@ -294,16 +331,7 @@
       botao.setAttribute('aria-busy', 'true');
       botao.innerHTML = '<span class="carregando" aria-hidden="true"></span> Enviando…';
       try {
-        const ctrl = new AbortController();
-        const prazo = setTimeout(() => ctrl.abort(), 15000);
-        const r = await fetch(form.dataset.envio || '/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'text/html' },
-          body: codificar(new FormData(form)),
-          signal: ctrl.signal,
-        });
-        clearTimeout(prazo);
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        await enviar(form);
         const ok = $(`#${form.dataset.sucesso}`);
         form.hidden = true;
         $('.escolha', area)?.setAttribute('hidden', '');
